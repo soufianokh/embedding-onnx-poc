@@ -1,5 +1,5 @@
 ** Preparar base de datos
-docker-compose -f src/test/resources/db/docker-compose.yml up -d --build
+lanzar el docker-compose.yml  
 # Esperar a que la base de datos esté lista
 ### crear la extension vector
 CREATE EXTENSION IF NOT EXISTS vector;
