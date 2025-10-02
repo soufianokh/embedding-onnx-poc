@@ -11,6 +11,7 @@ src/main/resources/onnx_model2/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/*
 *.iws
 *.iml
 *.ipr
