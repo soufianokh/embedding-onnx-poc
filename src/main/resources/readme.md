@@ -20,7 +20,29 @@ CREATE INDEX devices_embedding_idx ON public.devices USING ivfflat (embedding ve
 
 ```
 
+# Modelos disponibles
+
+| Modelo | Comando Git Clone | Dimensión Vectorial |
+|--------|-------------------|---------------------|
+| paraphrase-multilingual-MiniLM-L12-v2 | `git clone https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | 384 |
+| bge-m3 | `git clone https://huggingface.co/BAAI/bge-m3` | 1024 |
+
+**Nota:** Asegúrate de ajustar la dimensión del vector en el esquema de la tabla según el modelo que uses.
+
 # Descargar modelo
+
+## Opción 1: Descarga directa con Git Clone
+Clona el modelo directamente desde HuggingFace:
+
+```bash
+# Para el modelo paraphrase-multilingual-MiniLM-L12-v2 (dimensión: 384)
+git clone https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+# O para el modelo bge-m3 (dimensión: 1024)
+git clone https://huggingface.co/BAAI/bge-m3
+```
+
+## Opción 2: Exportar a ONNX con Python
 pip install "optimum[onnxruntime]"         
 
 Luego ejecutar este script de python para descargar el modelo

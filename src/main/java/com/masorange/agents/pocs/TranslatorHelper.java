@@ -15,7 +15,7 @@ public class TranslatorHelper {
 
   public static Translator getTranslator() throws IOException {
 
-    String tokenizerPath = "src/main/resources/onnx_model/tokenizer.json";
+    String tokenizerPath = "src/main/resources/paraphrase-multilingual-MiniLM-L12-v2/tokenizer.json";
 
     // Translator manual
     Translator<String, float[]> translator = new Translator<>() {
@@ -35,16 +35,16 @@ public class TranslatorHelper {
         NDArray attentionMaskArray = manager.create(attentionMask).reshape(1, attentionMask.length);
         NDArray tokenTypeIdsArray = manager.create(tokenTypeIds).reshape(1, tokenTypeIds.length);
 
+        // Enviar los 3 tensores que el modelo ONNX espera: input_ids, attention_mask, token_type_ids
         return new NDList(inputIdsArray, attentionMaskArray, tokenTypeIdsArray);
       }
 
       @Override
       public float[] processOutput(TranslatorContext ctx, NDList list) {
-        NDArray array = list.singletonOrThrow(); // shape: [1, seq_len, hidden_size]
+        // El modelo ONNX puede devolver múltiples outputs, tomamos el primero (embeddings)
+        NDArray array = list.get(0); // shape: [1, seq_len, hidden_size]
         NDArray pooled = array.mean(new int[]{1}); // mean pooling sobre tokens
         return pooled.toFloatArray();
-
-
       }
 
       @Override
