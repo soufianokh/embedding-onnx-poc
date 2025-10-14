@@ -50,25 +50,46 @@ public class MainSearcher {
   private static final Pattern DIACRITICS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
 
   public static void main(String[] args) throws Exception {
-    // Conjunto de pruebas más completo y realista
+    // Conjunto de pruebas ordenado: casos normales → errores leves → corner cases
     String[] testQueries = {
-          "móvil sansun1",           // Error original
-          "cafetera",       // Producto no listado
-          "movil samung",           // Sin tilde y error
-          "celular sansun",          // Error en marca y sin tilde
-          "smartphone samsng",      // Error en marca
-          "iphone aplle",           // Error en marca Apple
+          // ===== CASOS NORMALES (Consultas bien escritas) =====
+          "movil samsung",        // Consulta común correcta
+          "movil snsun",
+          "samsung galaxy s20",     // Consulta específica correcta
+          "iphone 13",              // Producto Apple específico
+          "tablet ipad",            // Tablet correcta
+          "xiaomi redmi note",      // Otra marca popular
+          "auriculares bluetooth",  // Categoría de accesorios
+          "smartwatch samsung",     // Smartwatch
+          "huawei p30",             // Huawei específico
+
+          // ===== ERRORES LEVES (Sin tildes, minúsculas) =====
+          "movil samsung",          // Sin tilde pero correcto
+          "portatil hp",          // Sin tilde en portátil
+          "telefono xiaomi",        // Sin tilde en teléfono
+          "celular huawei",         // Latinoamericanismo
+
+          // ===== ERRORES TIPOGRÁFICOS COMUNES =====
+          "movil samung",           // Error en Samsung
+          "smartphone samsng",      // Error en Samsung (letra faltante)
+          "iphone aplle",           // Error en Apple
           "movil huaway",           // Error en Huawei
-          "tablet ipad",            // Correcto para comparar
-          "samsung galaxy s20",     // Consulta específica
-          "auriculares bluetooth",  // Categoría diferente
-          "rumba",               // Producto no listado
-          "xiaomi redmi note"      , // Otra marca
+          "móvil sansun",           // Error en Samsung (con tilde)
+          "celular sansun",         // Error en Samsung + celular
+
+          // ===== CORNER CASES (Productos no existentes, errores múltiples) =====
+          "ifone 22",              // Error en iPhone + modelo inexistente
+          "móvil sansun1",          // Error + número inválido
+          "cafetera",               // Producto completamente fuera de catálogo
           "secador de pelo",        // Producto no listado
-          "portatil dell",          // Sin tilde y error en portátil
-          "secador pelo",
-          "plancha pelo",
-          "plancha de pelo"
+          "plancha pelo",           // Producto no listado
+          "plancha de pelo",        // Producto no listado (variante)
+          "rumba",                  // Producto no existente (¿robot aspirador?)
+          "television sony",        // Posible producto no listado
+          "camara fotografica",     // Producto potencialmente no listado
+          "reloj inteligente",      // Variante de smartwatch
+          "movil nokya",            // Marca con error extremo
+          "tablet samsumg pro"      // Error + modelo
     };
 
     long startTime = System.currentTimeMillis();
@@ -82,7 +103,7 @@ public class MainSearcher {
     // Cargar modelo BGE
     Criteria<String, float[]> criteria = Criteria.builder()
           .setTypes(String.class, float[].class)
-          .optModelPath(Paths.get("src/main/resources/paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx"))
+          .optModelPath(Paths.get("src/main/resources/bge-m3/onnx/model.onnx"))
           .optTranslator(translator)
           .optEngine("OnnxRuntime")
           .build();

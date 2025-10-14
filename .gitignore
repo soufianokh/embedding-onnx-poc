@@ -8,7 +8,7 @@ src/main/resources/onnx_model/
 src/main/resources/onnx_model2/
 src/main/resources/bge-m3
 src/main/resources/bge-small-en-v1.5
-src/main/resources/ollamaGemma/multilingual-e5-small
+src/main/resources/multilingual-e5-small
 src/main/resources/paraphrase-multilingual-MiniLM-L12-v2
 ### IntelliJ IDEA ###
 .idea/modules.xml

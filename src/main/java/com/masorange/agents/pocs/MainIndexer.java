@@ -21,10 +21,10 @@ import java.util.Map;
 public class MainIndexer {
 
   // Configuración de pesos para campos importantes
-  private static final int BRAND_WEIGHT = 1;      // Marca es muy importante
-  private static final int CATEGORY_WEIGHT = 1;   // Categoría es muy importante
-  private static final int NAME_WEIGHT = 1;       // Nombre es importante
-  private static final int MODEL_WEIGHT = 0;      // Modelo es importante
+  private static final int BRAND_WEIGHT = 2;      // Marca es muy importante
+  private static final int CATEGORY_WEIGHT = 2;   // Categoría es muy importante
+  private static final int NAME_WEIGHT = 3;       // Nombre es importante
+  private static final int MODEL_WEIGHT = 1;      // Modelo es importante
   private static final int DESCRIPTION_WEIGHT = 0; // Descripción peso normal
   private static final int OTHER_WEIGHT = 0;      // Otros campos peso normal
 
@@ -34,7 +34,7 @@ public class MainIndexer {
 
   // Variables para controlar la frecuencia de actualización
   private static long lastUpdateTime = 0;
-  private static final long MIN_UPDATE_INTERVAL_MS = 50; // Mínimo 50ms entre actualizaciones
+  private static final long MIN_UPDATE_INTERVAL_MS = 500; // Mínimo 50ms entre actualizaciones
 
   public static void main(String[] args) throws SQLException, ModelNotFoundException, MalformedModelException, IOException, TranslateException {
     System.out.println("🚀 Iniciando indexación con embeddings ponderados...");
@@ -55,7 +55,7 @@ public class MainIndexer {
     // 3. Cargar modelo de embeddings HuggingFace con DJL (ONNX)
     Criteria<String, float[]> criteria = Criteria.builder()
         .setTypes(String.class, float[].class)
-        .optModelPath(Paths.get("src/main/resources/paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx"))
+        .optModelPath(Paths.get("src/main/resources/bge-m3/onnx/model.onnx"))
         .optTranslator(translator)
         .optEngine("OnnxRuntime")
         .build();
@@ -220,6 +220,9 @@ public class MainIndexer {
       if (!cleanValue.trim().isEmpty()) {
         // Repetir el campo según su peso
         for (int i = 0; i < weight; i++) {
+          if (i == 0) {
+            tokens.add("[" + fieldName + "]:"); // Añadir etiqueta de campo una vez
+          }
           tokens.add(cleanValue);
         }
       }
